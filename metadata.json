@@ -1,0 +1,6 @@
+{
+  "name": "DRDO Secure Inventory System",
+  "description": "Enterprise-grade secure asset tracking, procurement workflow, and inventory management system for Defence Laboratories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

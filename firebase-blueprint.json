@@ -1,0 +1,227 @@
+{
+  "entities": {
+    "Test": {
+      "title": "Test Connection",
+      "description": "Used only for testing live connectivity",
+      "type": "object",
+      "properties": {
+        "connected": { "type": "boolean" }
+      }
+    },
+    "User": {
+      "title": "User",
+      "description": "Scientist or admin secure logon profiles",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "grade": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "STORE_MANAGER", "EMPLOYEE"] },
+        "department": { "type": "string" },
+        "email": { "type": "string" },
+        "avatarUrl": { "type": "string" }
+      },
+      "required": ["id", "name", "role", "email"]
+    },
+    "UserPassword": {
+      "title": "User Password",
+      "description": "Stores passwords safely mapped",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string" },
+        "password": { "type": "string" }
+      },
+      "required": ["employeeId", "password"]
+    },
+    "PasswordChange": {
+      "title": "Password Change",
+      "description": "Password resets and logs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "employeeId": { "type": "string" },
+        "timestamp": { "type": "string" }
+      }
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Physical scientific systems in DRDO inventories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "department": { "type": "string" },
+        "quantity": { "type": "number" },
+        "minQuantityToAlert": { "type": "number" },
+        "status": { "type": "string" },
+        "location": { "type": "string" },
+        "cost": { "type": "number" },
+        "purchaseDate": { "type": "string" },
+        "qrCodeUrl": { "type": "string" },
+        "barcode": { "type": "string" },
+        "lifespanYears": { "type": "number" },
+        "condition": { "type": "string" },
+        "serialNumber": { "type": "string" }
+      },
+      "required": ["id", "code", "name", "quantity", "status"]
+    },
+    "Department": {
+      "title": "Department",
+      "description": "Laboratory branches / wings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "block": { "type": "string" },
+        "head": { "type": "string" },
+        "budget": { "type": "number" },
+        "totalAssets": { "type": "number" }
+      },
+      "required": ["id", "name"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Sub-staff and research personnel directories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "grade": { "type": "string" },
+        "email": { "type": "string" },
+        "department": { "type": "string" },
+        "assetsIssuedCount": { "type": "number" }
+      },
+      "required": ["id", "name", "email"]
+    },
+    "Vendor": {
+      "title": "Vendor",
+      "description": "Partner engineering suppliers",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "contactName": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "rating": { "type": "number" },
+        "status": { "type": "string" },
+        "suppliedCategories": { "type": "array" }
+      },
+      "required": ["id", "name", "status"]
+    },
+    "ProcurementRequest": {
+      "title": "ProcurementRequest",
+      "description": "Sub-system acquisition requests",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "itemName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "estimatedCost": { "type": "number" },
+        "requestedBy": { "type": "string" },
+        "requestedByName": { "type": "string" },
+        "department": { "type": "string" },
+        "status": { "type": "string" },
+        "dateRequested": { "type": "string" }
+      },
+      "required": ["id", "itemName", "quantity", "estimatedCost", "status"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Chronological history tracker for allocations",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "assetId": { "type": "string" },
+        "assetName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "type": { "type": "string" },
+        "date": { "type": "string" },
+        "handledBy": { "type": "string" },
+        "handledByName": { "type": "string" }
+      },
+      "required": ["id", "assetId", "quantity", "type", "date"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Secure central administrative cyber access files",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userRole": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "userId", "action"]
+    },
+    "AlertItem": {
+      "title": "AlertItem",
+      "description": "Threshold or safety violation logs",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "read": { "type": "boolean" }
+      },
+      "required": ["id", "type", "message", "timestamp", "read"]
+    }
+  },
+  "firestore": {
+    "/test/{id}": {
+      "schema": "Test",
+      "description": "Connection test collection"
+    },
+    "/userPasswords/{id}": {
+      "schema": "UserPassword",
+      "description": "Persisted passkeys mapping"
+    },
+    "/passwordChanges/{id}": {
+      "schema": "PasswordChange",
+      "description": "Password update log events"
+    },
+    "/users/{id}": {
+      "schema": "User",
+      "description": "Security roles and login data"
+    },
+    "/employees/{id}": {
+      "schema": "Employee",
+      "description": "Sub-staff roster definitions"
+    },
+    "/inventory/{id}": {
+      "schema": "InventoryItem",
+      "description": "Active scientific assets"
+    },
+    "/departments/{id}": {
+      "schema": "Department",
+      "description": "Active scientific lab directories"
+    },
+    "/vendors/{id}": {
+      "schema": "Vendor",
+      "description": "Cleansed vendor listing database"
+    },
+    "/procurement/{id}": {
+      "schema": "ProcurementRequest",
+      "description": "Proposed material lists"
+    },
+    "/movements/{id}": {
+      "schema": "StockMovement",
+      "description": "Asset chain transfer logs"
+    },
+    "/auditLogs/{id}": {
+      "schema": "AuditLog",
+      "description": "Logged security audits"
+    },
+    "/alerts/{id}": {
+      "schema": "AlertItem",
+      "description": "Warning and informational alerts"
+    }
+  }
+}
